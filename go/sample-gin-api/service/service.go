@@ -12,6 +12,8 @@ import (
 type Service interface {
 	GetCityInfo(cityName string) model.Response
 	AddCityCoordinates(request model.AddCityRequest) error
+	UpdateCityCoordinates(cityName string, request model.UpdateCityRequest) error
+	DeleteCity(cityName string) error
 }
 
 type service struct {
@@ -51,7 +53,35 @@ func (s *service) AddCityCoordinates(request model.AddCityRequest) error {
 		Longitude: request.Longitude,
 	})
 	if repositoryErr != nil {
-		return customerrors.NewRepositoryError()
+		return customerrors.CreateCityRepositoryError()
+	}
+	return nil
+}
+
+func (s *service) UpdateCityCoordinates(cityName string, request model.UpdateCityRequest) error {
+	_, err := s.repository.FindCity(cityName)
+	if err != nil {
+		return customerrors.CityNotFoundError()
+	}
+	repositoryErr := s.repository.UpdateCity(model.City{
+		CityName:  strings.ToUpper(cityName),
+		Latitude:  request.Latitude,
+		Longitude: request.Longitude,
+	})
+	if repositoryErr != nil {
+		return customerrors.UpdateCityRepositoryError()
+	}
+	return nil
+}
+
+func (s *service) DeleteCity(cityName string) error {
+	city, err := s.repository.FindCity(cityName)
+	if err != nil {
+		return customerrors.CityNotFoundError()
+	}
+	repositoryErr := s.repository.DeleteCity(city)
+	if repositoryErr != nil {
+		return customerrors.DeleteCityRepositoryError()
 	}
 	return nil
 }

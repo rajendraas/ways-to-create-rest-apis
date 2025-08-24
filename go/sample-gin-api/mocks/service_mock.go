@@ -53,6 +53,20 @@ func (mr *MockServiceMockRecorder) AddCityCoordinates(request any) *gomock.Call 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddCityCoordinates", reflect.TypeOf((*MockService)(nil).AddCityCoordinates), request)
 }
 
+// DeleteCity mocks base method.
+func (m *MockService) DeleteCity(cityName string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteCity", cityName)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeleteCity indicates an expected call of DeleteCity.
+func (mr *MockServiceMockRecorder) DeleteCity(cityName any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteCity", reflect.TypeOf((*MockService)(nil).DeleteCity), cityName)
+}
+
 // GetCityInfo mocks base method.
 func (m *MockService) GetCityInfo(cityName string) model.Response {
 	m.ctrl.T.Helper()
@@ -65,4 +79,18 @@ func (m *MockService) GetCityInfo(cityName string) model.Response {
 func (mr *MockServiceMockRecorder) GetCityInfo(cityName any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetCityInfo", reflect.TypeOf((*MockService)(nil).GetCityInfo), cityName)
+}
+
+// UpdateCityCoordinates mocks base method.
+func (m *MockService) UpdateCityCoordinates(cityName string, request model.UpdateCityRequest) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "UpdateCityCoordinates", cityName, request)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// UpdateCityCoordinates indicates an expected call of UpdateCityCoordinates.
+func (mr *MockServiceMockRecorder) UpdateCityCoordinates(cityName, request any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateCityCoordinates", reflect.TypeOf((*MockService)(nil).UpdateCityCoordinates), cityName, request)
 }

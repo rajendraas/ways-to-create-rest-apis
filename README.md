@@ -99,7 +99,7 @@ You can access each of the APIs with URLs as mentioned in the table below.
 | 1  | Java       | Spring Boot | Y   | Y    | Y   | Y      |
 | 2  | Java       | Spring MVC  | Y   | Y    | Y   | Y      |
 | 3  | JavaScript | ExpressJS   | Y   | -    | -   | -      |
-| 4  | Go         | Gin         | Y   | Y    | -   | -      |
+| 4  | Go         | Gin         | Y   | Y    | Y   | Y      |
 | 5  | Python     | FastAPI     | Y   | -    | -   | -      |
 
 ## Other status

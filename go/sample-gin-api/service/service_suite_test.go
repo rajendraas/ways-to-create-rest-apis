@@ -121,7 +121,7 @@ var _ = Describe("City service", func() {
 			})
 
 			Expect(err).NotTo(BeNil())
-			_, ok := err.(customerrors.CityExistsError)
+			_, ok := err.(customerrors.CityError)
 			Expect(ok).To(BeTrue())
 		})
 
@@ -161,4 +161,96 @@ var _ = Describe("City service", func() {
 			Expect(err).To(BeNil())
 		})
 	})
+
+	Context("Update city coordinates", func() {
+		It("should return an error if city does not exist", func() {
+			repositoryMock.EXPECT().FindCity("PUNE").Times(1).Return(nil, errors.New("Not found"))
+
+			err := cityService.UpdateCityCoordinates("PUNE", model.UpdateCityRequest{
+				Latitude:  "18.516726",
+				Longitude: "73.856255",
+			})
+
+			Expect(err).NotTo(BeNil())
+			_, ok := err.(customerrors.CityError)
+			Expect(ok).To(BeTrue())
+		})
+
+		It("should return error if there is error while saving city coordinates to db", func() {
+			repositoryMock.EXPECT().FindCity("PUNE").Times(1).Return(&model.City{CityName: "PUNE", Latitude: "18.516726", Longitude: "73.856255"}, nil)
+
+			repositoryMock.EXPECT().UpdateCity(model.City{
+				CityName:  "PUNE",
+				Latitude:  "18.516726",
+				Longitude: "73.856255",
+			}).Times(1).Return(errors.New("connection lost"))
+
+			err := cityService.UpdateCityCoordinates("PUNE", model.UpdateCityRequest{
+				Latitude:  "18.516726",
+				Longitude: "73.856255",
+			})
+
+			Expect(err).NotTo(BeNil())
+			_, ok := err.(customerrors.RepositoryError)
+			Expect(ok).To(BeTrue())
+		})
+
+		It("should save city coordinates if city is not found", func() {
+			repositoryMock.EXPECT().FindCity("PUNE").Times(1).Return(&model.City{CityName: "PUNE", Latitude: "18.516726", Longitude: "73.856255"}, nil)
+
+			repositoryMock.EXPECT().UpdateCity(model.City{
+				CityName:  "PUNE",
+				Latitude:  "18.516726",
+				Longitude: "73.856255",
+			}).Times(1).Return(nil)
+
+			err := cityService.UpdateCityCoordinates("PUNE", model.UpdateCityRequest{
+				Latitude:  "18.516726",
+				Longitude: "73.856255",
+			})
+
+			Expect(err).To(BeNil())
+		})
+	})
+
+	Context("Delete city coordinates", func() {
+		It("should return an error if city does not exist", func() {
+			repositoryMock.EXPECT().FindCity("PUNE").Times(1).Return(nil, errors.New("Not found"))
+
+			err := cityService.DeleteCity("PUNE")
+
+			Expect(err).NotTo(BeNil())
+			_, ok := err.(customerrors.CityError)
+			Expect(ok).To(BeTrue())
+		})
+
+		It("should return error if there is error while deleting city coordinates to db", func() {
+			repositoryMock.EXPECT().FindCity("PUNE").Times(1).Return(&model.City{CityName: "PUNE", Latitude: "18.516726", Longitude: "73.856255"}, nil)
+			repositoryMock.EXPECT().DeleteCity(&model.City{
+				CityName:  "PUNE",
+				Latitude:  "18.516726",
+				Longitude: "73.856255",
+			}).Times(1).Return(errors.New("connection lost"))
+
+			err := cityService.DeleteCity("PUNE")
+
+			Expect(err).NotTo(BeNil())
+			_, ok := err.(customerrors.RepositoryError)
+			Expect(ok).To(BeTrue())
+		})
+
+		It("should delete city coordinates", func() {
+			repositoryMock.EXPECT().FindCity("PUNE").Times(1).Return(&model.City{CityName: "PUNE", Latitude: "18.516726", Longitude: "73.856255"}, nil)
+			repositoryMock.EXPECT().DeleteCity(&model.City{
+				CityName:  "PUNE",
+				Latitude:  "18.516726",
+				Longitude: "73.856255",
+			}).Times(1).Return(nil)
+
+			err := cityService.DeleteCity("PUNE")
+
+			Expect(err).To(BeNil())
+		})
+	})
+
 })

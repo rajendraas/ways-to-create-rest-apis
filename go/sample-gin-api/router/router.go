@@ -10,5 +10,7 @@ func SetupRouter(cityController controller.Controller) *gin.Engine {
 
 	router.GET("/city/:cityName", cityController.CityInfoHandler)
 	router.POST("/city", cityController.AddCityHandler)
+	router.PUT("/city/:cityName", cityController.UpdateCityHandler)
+	router.DELETE("/city/:cityName", cityController.DeleteCityHandler)
 	return router
 }

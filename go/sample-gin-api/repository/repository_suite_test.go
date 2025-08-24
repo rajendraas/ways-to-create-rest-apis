@@ -89,5 +89,37 @@ var _ = Describe("Repository Test", func() {
 
 			Expect(err).To(BeNil())
 		})
+
+		It("should update city coordinates", func() {
+			city := model.City{
+				CityName:  "BANGALORE",
+				Latitude:  "12.971599",
+				Longitude: "77.594566",
+			}
+
+			mockSQL.ExpectBegin()
+			mockSQL.ExpectExec("^UPDATE `cities` (.+)$").WithArgs("12.971599", "77.594566", "BANGALORE").WillReturnResult(sqlmock.NewResult(1, 1))
+			mockSQL.ExpectCommit()
+
+			err := cityRepository.UpdateCity(city)
+
+			Expect(err).To(BeNil())
+		})
+
+		It("should delete city coordinates row", func() {
+			city := model.City{
+				CityName:  "BANGALORE",
+				Latitude:  "12.971599",
+				Longitude: "77.594566",
+			}
+
+			mockSQL.ExpectBegin()
+			mockSQL.ExpectExec("^DELETE FROM `cities` (.+)$").WithArgs("BANGALORE").WillReturnResult(sqlmock.NewResult(1, 1))
+			mockSQL.ExpectCommit()
+
+			err := cityRepository.DeleteCity(&city)
+
+			Expect(err).To(BeNil())
+		})
 	})
 })

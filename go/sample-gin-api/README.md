@@ -17,6 +17,17 @@ Access the API through http://localhost:8080/city/pune
 
 1. Get city info - `curl --header "Content-Type: application/json" --request GET http://localhost:8080/city/pune`
 2. Add city coordinates - `curl --header "Content-Type: application/json" --request POST --data '{"latitude":"21.161226","longitude":"78.990109","city":"NAGPUR"}' http://localhost:8080/city`
+3. Update city coordinates - 
+```sh
+curl --request PUT \
+  --url http://localhost:8080/city/mumbai \
+  --header 'Content-Type: application/json' \
+  --data '{
+	"latitude": "19.076098",
+	"longitude": "72.877427"
+}'
+```
+4. Delete city - `curl --request DELETE --url http://localhost:8080/city/mumbai`
 
 ## Unit tests
 

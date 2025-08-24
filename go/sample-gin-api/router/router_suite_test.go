@@ -49,6 +49,28 @@ var _ = Describe("Router Test", func() {
 		})
 	})
 
+	Context("Update city endpoint", func() {
+		It("should call handler function when API is called", func() {
+			cityControllerMock.EXPECT().UpdateCityHandler(gomock.Any()).Times(1)
+			appRouter := router.SetupRouter(cityControllerMock)
+			req, _ := http.NewRequest("PUT", "/city/pune", nil)
+			testHttp := httptest.NewRecorder()
+			appRouter.ServeHTTP(testHttp, req)
+			Expect(testHttp.Result().StatusCode).To(Equal(http.StatusOK))
+		})
+	})
+
+	Context("Delete city endpoint", func() {
+		It("should call handler function when API is called", func() {
+			cityControllerMock.EXPECT().DeleteCityHandler(gomock.Any()).Times(1)
+			appRouter := router.SetupRouter(cityControllerMock)
+			req, _ := http.NewRequest("DELETE", "/city/pune", nil)
+			testHttp := httptest.NewRecorder()
+			appRouter.ServeHTTP(testHttp, req)
+			Expect(testHttp.Result().StatusCode).To(Equal(http.StatusOK))
+		})
+	})
+
 	Context("Invalid endpoint", func() {
 		It("should return Not found if invalid API is called", func() {
 			cityControllerMock.EXPECT().CityInfoHandler(gomock.Any()).Times(0)

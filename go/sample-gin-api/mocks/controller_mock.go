@@ -62,3 +62,27 @@ func (mr *MockControllerMockRecorder) CityInfoHandler(ctx any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CityInfoHandler", reflect.TypeOf((*MockController)(nil).CityInfoHandler), ctx)
 }
+
+// DeleteCityHandler mocks base method.
+func (m *MockController) DeleteCityHandler(ctx *gin.Context) {
+	m.ctrl.T.Helper()
+	m.ctrl.Call(m, "DeleteCityHandler", ctx)
+}
+
+// DeleteCityHandler indicates an expected call of DeleteCityHandler.
+func (mr *MockControllerMockRecorder) DeleteCityHandler(ctx any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteCityHandler", reflect.TypeOf((*MockController)(nil).DeleteCityHandler), ctx)
+}
+
+// UpdateCityHandler mocks base method.
+func (m *MockController) UpdateCityHandler(ctx *gin.Context) {
+	m.ctrl.T.Helper()
+	m.ctrl.Call(m, "UpdateCityHandler", ctx)
+}
+
+// UpdateCityHandler indicates an expected call of UpdateCityHandler.
+func (mr *MockControllerMockRecorder) UpdateCityHandler(ctx any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateCityHandler", reflect.TypeOf((*MockController)(nil).UpdateCityHandler), ctx)
+}
