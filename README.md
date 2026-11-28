@@ -91,6 +91,7 @@ You can access each of the APIs with URLs as mentioned in the table below.
 | 3  | JavaScript | ExpressJS   | http://localhost:3000/city/pune                      | http://localhost:3000/city/pune                      | http://localhost:80/express-app/city/pune                        |
 | 4  | Go         | Gin         | http://localhost:8080/city/pune                      | http://localhost:8082/city/pune                      | http://localhost:80/gin-app/city/pune                            |
 | 5  | Python     | FastAPI     | http://localhost:8000/city/pune                      | http://localhost:8000/city/pune                      | http://localhost:80/fastapi-app/city/pune                        |
+| 6  | C#         | ASP.NET     | http://localhost:5230/city/pune                      | -                                                    | -                                                                |
 
 ## Current API implementation status
 
@@ -101,6 +102,7 @@ You can access each of the APIs with URLs as mentioned in the table below.
 | 3  | JavaScript | ExpressJS   | Y   | -    | -   | -      |
 | 4  | Go         | Gin         | Y   | Y    | Y   | Y      |
 | 5  | Python     | FastAPI     | Y   | -    | -   | -      |
+| 6  | C#         | ASP.NET     | Y   | Y    | Y   | Y      |
 
 ## Other status
 
@@ -111,6 +113,7 @@ You can access each of the APIs with URLs as mentioned in the table below.
 | 3  | JavaScript | ExpressJS   | Y          | /swagger-ui/                                | -           |
 | 4  | Go         | Gin         | Y          | -                                           | Only errors |
 | 5  | Python     | FastAPI     | Y          | /docs                                       | -           |
+| 6  | C#         | ASP.NET     | N          | /swagger                                    | -           |
 
 
 # Future implementations

@@ -1,0 +1,6 @@
+@SampleASPWebAPI_HostAddress = http://localhost:5230
+
+GET {{SampleASPWebAPI_HostAddress}}/city/
+Accept: application/json
+
+###
