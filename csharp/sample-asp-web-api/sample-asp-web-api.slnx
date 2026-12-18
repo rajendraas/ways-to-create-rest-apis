@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/SampleASPWebAPI/">
+    <Project Path="SampleASPWebAPI/SampleASPWebAPI.csproj" />
+  </Folder>
+  <Folder Name="/SampleASPWebAPI.Tests/">
+    <Project Path="SampleASPWebAPI.Tests/SampleASPWebAPI.Tests.csproj" />
+  </Folder>
+</Solution>
